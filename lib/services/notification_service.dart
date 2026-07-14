@@ -1,5 +1,7 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import 'app_navigation.dart';
+
 class NotificationService {
   NotificationService._();
   static final NotificationService instance = NotificationService._();
@@ -10,8 +12,18 @@ class NotificationService {
   Future<void> init() async {
     if (_initialized) return;
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-    await _plugin.initialize(const InitializationSettings(android: androidInit));
+    await _plugin.initialize(
+      const InitializationSettings(android: androidInit),
+      onDidReceiveNotificationResponse: (_) {
+        selectedTabNotifier.value = ajustesTabIndex;
+      },
+    );
     _initialized = true;
+
+    final launchDetails = await _plugin.getNotificationAppLaunchDetails();
+    if (launchDetails?.didNotificationLaunchApp ?? false) {
+      selectedTabNotifier.value = ajustesTabIndex;
+    }
   }
 
   Future<bool?> requestPermission() async {

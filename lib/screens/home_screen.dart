@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/ruso_data.dart';
+import '../services/app_navigation.dart';
 import '../services/ruso_repository.dart';
 import 'ajustes_screen.dart';
 import 'alfabeto_tab.dart';
@@ -8,15 +9,8 @@ import 'inicio_tab.dart';
 import 'teclado_screen.dart';
 import 'vocabulario_tab.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  int _index = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -30,22 +24,27 @@ class _HomeScreenState extends State<HomeScreen> {
           InicioTab(data: data),
           VocabularioTab(data: data),
           AlfabetoTab(data: data),
-          const TecladoScreen(),
+          TecladoScreen(data: data),
           const AjustesScreen(),
         ];
-        return Scaffold(
-          body: IndexedStack(index: _index, children: tabs),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _index,
-            onDestinationSelected: (i) => setState(() => _index = i),
-            destinations: const [
-              NavigationDestination(icon: Icon(Icons.style_outlined), label: 'Inicio'),
-              NavigationDestination(icon: Icon(Icons.menu_book_outlined), label: 'Vocabulario'),
-              NavigationDestination(icon: Icon(Icons.abc), label: 'Alfabeto'),
-              NavigationDestination(icon: Icon(Icons.keyboard_outlined), label: 'Teclado'),
-              NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Ajustes'),
-            ],
-          ),
+        return ValueListenableBuilder<int>(
+          valueListenable: selectedTabNotifier,
+          builder: (context, index, _) {
+            return Scaffold(
+              body: IndexedStack(index: index, children: tabs),
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: index,
+                onDestinationSelected: (i) => selectedTabNotifier.value = i,
+                destinations: const [
+                  NavigationDestination(icon: Icon(Icons.style_outlined), label: 'Inicio'),
+                  NavigationDestination(icon: Icon(Icons.menu_book_outlined), label: 'Vocabulario'),
+                  NavigationDestination(icon: Icon(Icons.abc), label: 'Alfabeto'),
+                  NavigationDestination(icon: Icon(Icons.keyboard_outlined), label: 'Teclado'),
+                  NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Ajustes'),
+                ],
+              ),
+            );
+          },
         );
       },
     );

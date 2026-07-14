@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../models/ruso_data.dart';
+import '../services/practice_generator.dart';
 import '../widgets/russian_keyboard.dart';
 
 class TecladoScreen extends StatefulWidget {
-  const TecladoScreen({super.key});
+  const TecladoScreen({super.key, required this.data});
+  final RusoData data;
 
   @override
   State<TecladoScreen> createState() => _TecladoScreenState();
@@ -11,6 +14,15 @@ class TecladoScreen extends StatefulWidget {
 
 class _TecladoScreenState extends State<TecladoScreen> {
   final _controller = TextEditingController();
+  late PracticeChallenge _challenge;
+  String? _feedback;
+  bool _correcto = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _challenge = generatePracticeChallenge(widget.data);
+  }
 
   @override
   void dispose() {
@@ -46,6 +58,25 @@ class _TecladoScreenState extends State<TecladoScreen> {
     );
   }
 
+  void _comprobar() {
+    final respuesta = _controller.text.trim().toLowerCase();
+    final correcto = respuesta.isNotEmpty && respuesta == _challenge.answer;
+    setState(() {
+      _correcto = correcto;
+      _feedback = correcto
+          ? '¡Correcto! 🎉'
+          : "Casi... la respuesta era: ${_challenge.answer}";
+    });
+  }
+
+  void _nuevoReto() {
+    setState(() {
+      _challenge = generatePracticeChallenge(widget.data);
+      _feedback = null;
+      _controller.clear();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,12 +86,53 @@ class _TecladoScreenState extends State<TecladoScreen> {
           padding: const EdgeInsets.all(12),
           child: Column(
             children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _challenge.prompt,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      ),
+                      if (_feedback != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          _feedback!,
+                          style: TextStyle(
+                            color: _correcto ? Colors.lightGreenAccent : Colors.orangeAccent,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: FilledButton(
+                              onPressed: _comprobar,
+                              child: const Text('Comprobar'),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          OutlinedButton(
+                            onPressed: _nuevoReto,
+                            child: const Text('Nueva palabra'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               TextField(
                 controller: _controller,
                 readOnly: true,
                 showCursor: true,
-                maxLines: 4,
-                minLines: 2,
+                maxLines: 3,
+                minLines: 1,
                 style: const TextStyle(fontSize: 20),
                 decoration: InputDecoration(
                   hintText: 'Практика — practica aquí',

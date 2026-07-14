@@ -12,6 +12,7 @@ class VocabularioTab extends StatefulWidget {
 
 class _VocabularioTabState extends State<VocabularioTab> {
   String _query = '';
+  final Set<String> _revelados = {};
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +47,21 @@ class _VocabularioTabState extends State<VocabularioTab> {
                     separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, i) {
                       final v = items[i];
+                      final revelado = _revelados.contains(v.ruso);
                       return ListTile(
-                        title: Text('${v.ruso}  —  ${v.significado}'),
-                        subtitle: Text(v.sonido),
+                        title: Text('${v.ruso} (${v.sonido})'),
+                        subtitle: Text(revelado ? v.significado : '••••••'),
+                        trailing: IconButton(
+                          icon: Icon(revelado ? Icons.visibility : Icons.visibility_off),
+                          tooltip: revelado ? 'Ocultar significado' : 'Ver significado',
+                          onPressed: () => setState(() {
+                            if (revelado) {
+                              _revelados.remove(v.ruso);
+                            } else {
+                              _revelados.add(v.ruso);
+                            }
+                          }),
+                        ),
                       );
                     },
                   ),

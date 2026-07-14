@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/russian_letter_names.dart';
 import '../models/ruso_data.dart';
 
 class AlfabetoTab extends StatelessWidget {
@@ -7,6 +8,7 @@ class AlfabetoTab extends StatelessWidget {
   final RusoData data;
 
   void _showLetterDetail(BuildContext context, AlfabetoLetra l) {
+    final nombre = letterName(l.mayus, l.sonido);
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
@@ -15,8 +17,9 @@ class AlfabetoTab extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Sonido: ${l.sonido}'),
-            Text('Tipo: ${l.tipo}'),
+            Text('Se llama: $nombre', style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            Text('Suena aprox.: ${l.sonido} (${l.tipo})'),
             const SizedBox(height: 8),
             Text(l.ejemplo),
           ],
@@ -58,7 +61,11 @@ class AlfabetoTab extends StatelessWidget {
                           '${l.mayus} ${l.minus}',
                           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                         ),
-                        Text(l.sonido, style: const TextStyle(fontSize: 12, color: Colors.white54)),
+                        Text(
+                          'se dice "${letterName(l.mayus, l.sonido)}"',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 12, color: Colors.white54),
+                        ),
                       ],
                     ),
                   ),
