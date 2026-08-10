@@ -11,10 +11,21 @@ class PracticeChallenge {
   PracticeChallenge({required this.prompt, required this.answer});
 }
 
+// Solo letras cirílicas simples, espacio y apóstrofe: lo que el teclado en
+// pantalla puede escribir. Frases con acentos marcados (á, é...) o signos
+// como "?" quedan fuera de la práctica de escritura (sí se usan en el quiz
+// de Inicio, que no exige escribir).
+final _escribible = RegExp(r"^[а-яё\s']+$", caseSensitive: false);
+
 PracticeChallenge generatePracticeChallenge(RusoData data, {Random? random}) {
   final rnd = random ?? Random();
 
-  final puedeVocab = data.vocabulario.isNotEmpty;
+  final vocabPool = [
+    ...data.vocabulario,
+    ...data.saludosYCortesia,
+  ].where((v) => _escribible.hasMatch(v.ruso)).toList();
+
+  final puedeVocab = vocabPool.isNotEmpty;
   final puedeSilabas = data.silabasPracticadas.isNotEmpty;
 
   if (!puedeVocab && !puedeSilabas) {
@@ -24,7 +35,7 @@ PracticeChallenge generatePracticeChallenge(RusoData data, {Random? random}) {
   final usarVocab = puedeVocab && (!puedeSilabas || rnd.nextBool());
 
   if (usarVocab) {
-    final v = data.vocabulario[rnd.nextInt(data.vocabulario.length)];
+    final v = vocabPool[rnd.nextInt(vocabPool.length)];
     return PracticeChallenge(
       prompt: "Escribe en ruso: '${v.significado}'",
       answer: v.ruso.trim().toLowerCase(),

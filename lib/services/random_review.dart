@@ -3,8 +3,7 @@ import 'dart:math';
 import '../models/ruso_data.dart';
 
 /// Elige un ítem al azar de todas las categorías del JSON y arma
-/// un mensaje de repaso en español, listo para mostrar en una tarjeta
-/// o en una notificación.
+/// un mensaje de repaso en español, listo para mostrar en una notificación.
 String pickRandomReviewMessage(RusoData data, {Random? random}) {
   final rnd = random ?? Random();
 
@@ -12,11 +11,14 @@ String pickRandomReviewMessage(RusoData data, {Random? random}) {
     if (data.alfabeto.isNotEmpty) 'alfabeto',
     if (data.letrasTramposas.isNotEmpty) 'letras_tramposas',
     if (data.vocabulario.isNotEmpty) 'vocabulario',
+    if (data.saludosYCortesia.isNotEmpty) 'saludos',
+    if (data.frasesEncadenadas.isNotEmpty) 'frases',
     if (data.silabasPracticadas.isNotEmpty) 'silabas',
     if (data.reglaAcento.cambiosPrincipales.isNotEmpty ||
         data.reglaAcento.notaImportante.isNotEmpty ||
         data.reglaAcento.notaEscritura.isNotEmpty)
       'regla_acento',
+    if (data.reglasExtra.isNotEmpty) 'reglas_extra',
   ];
 
   if (categorias.isEmpty) return '¡Agrega vocabulario para empezar a repasar!';
@@ -35,9 +37,14 @@ String pickRandomReviewMessage(RusoData data, {Random? random}) {
 
     case 'vocabulario':
       final v = data.vocabulario[rnd.nextInt(data.vocabulario.length)];
-      if (rnd.nextBool()) {
-        return "¿Cómo se dice '${v.significado}' en ruso? → ${v.ruso} (${v.sonido})";
-      }
+      return _vocabMessage(v, rnd);
+
+    case 'saludos':
+      final v = data.saludosYCortesia[rnd.nextInt(data.saludosYCortesia.length)];
+      return _vocabMessage(v, rnd);
+
+    case 'frases':
+      final v = data.frasesEncadenadas[rnd.nextInt(data.frasesEncadenadas.length)];
       return "¿Qué significa '${v.ruso}' (${v.sonido})? → ${v.significado}";
 
     case 'silabas':
@@ -55,7 +62,18 @@ String pickRandomReviewMessage(RusoData data, {Random? random}) {
       ];
       return notas[rnd.nextInt(notas.length)];
 
+    case 'reglas_extra':
+      final regla = data.reglasExtra[rnd.nextInt(data.reglasExtra.length)];
+      return '${regla.titulo}: ${regla.descripcion}';
+
     default:
       return '¡Sigue practicando ruso!';
   }
+}
+
+String _vocabMessage(VocabularioItem v, Random rnd) {
+  if (rnd.nextBool()) {
+    return "¿Cómo se dice '${v.significado}' en ruso? → ${v.ruso} (${v.sonido})";
+  }
+  return "¿Qué significa '${v.ruso}' (${v.sonido})? → ${v.significado}";
 }

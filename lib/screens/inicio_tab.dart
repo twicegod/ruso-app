@@ -47,7 +47,17 @@ class _InicioTabState extends State<InicioTab> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.data.curso.isEmpty ? 'Ruso' : widget.data.curso),
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(widget.data.curso.isEmpty ? 'Ruso' : widget.data.curso),
+            if (widget.data.nivelActual.isNotEmpty)
+              Text(
+                widget.data.nivelActual,
+                style: const TextStyle(fontSize: 12, color: Colors.white54),
+              ),
+          ],
+        ),
         actions: [
           if (_total > 0)
             Padding(

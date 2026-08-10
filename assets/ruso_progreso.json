@@ -1,6 +1,15 @@
 {
   "curso": "Ruso desde cero - Progreso",
-  "fecha": "2026-07-13",
+  "fecha": "2026-08-09",
+  "nivel_actual": "Nivel 4 de 6 (Frases cortas)",
+  "ruta_de_aprendizaje": {
+    "nivel_1_letras": "HECHO - reconocer y sonar cada letra",
+    "nivel_2_silabas": "HECHO - juntar consonante + vocal (ma-mo-mu)",
+    "nivel_3_palabras": "HECHO - ~50 palabras basicas",
+    "nivel_4_frases_cortas": "AQUI ESTAMOS - encadenar palabras",
+    "nivel_5_mini_conversacion": "pendiente - preguntar y responder",
+    "nivel_6_gramatica": "pendiente (dificil) - casos y verbos"
+  },
   "alfabeto": [
     { "mayus": "А", "minus": "а", "sonido": "a", "tipo": "vocal", "ejemplo": "como en 'casa'" },
     { "mayus": "Б", "minus": "б", "sonido": "b", "tipo": "consonante", "ejemplo": "como 'boca'" },
@@ -14,23 +23,23 @@
     { "mayus": "И", "minus": "и", "sonido": "i", "tipo": "vocal", "ejemplo": "como 'risa'" },
     { "mayus": "Й", "minus": "й", "sonido": "i corta", "tipo": "consonante", "ejemplo": "como la 'y' de 'hoy'" },
     { "mayus": "К", "minus": "к", "sonido": "k", "tipo": "consonante", "ejemplo": "como 'casa'" },
-    { "mayus": "Л", "minus": "л", "sonido": "l", "tipo": "consonante", "ejemplo": "como 'lápiz'" },
-    { "mayus": "М", "minus": "м", "sonido": "m", "tipo": "consonante", "ejemplo": "como 'mamá'" },
+    { "mayus": "Л", "minus": "л", "sonido": "l", "tipo": "consonante", "ejemplo": "como 'lapiz'" },
+    { "mayus": "М", "minus": "м", "sonido": "m", "tipo": "consonante", "ejemplo": "como 'mama'" },
     { "mayus": "Н", "minus": "н", "sonido": "n", "tipo": "consonante", "ejemplo": "parece H pero es 'n'" },
     { "mayus": "О", "minus": "о", "sonido": "o / a", "tipo": "vocal", "ejemplo": "con acento = 'o', sin acento = 'a'" },
-    { "mayus": "П", "minus": "п", "sonido": "p", "tipo": "consonante", "ejemplo": "como 'papá'" },
+    { "mayus": "П", "minus": "п", "sonido": "p", "tipo": "consonante", "ejemplo": "como 'papa'" },
     { "mayus": "Р", "minus": "р", "sonido": "r", "tipo": "consonante", "ejemplo": "r vibrante, como 'perro' (parece P)" },
     { "mayus": "С", "minus": "с", "sonido": "s", "tipo": "consonante", "ejemplo": "como 'sol' (parece C pero es 's')" },
     { "mayus": "Т", "minus": "т", "sonido": "t", "tipo": "consonante", "ejemplo": "como 'techo'" },
     { "mayus": "У", "minus": "у", "sonido": "u", "tipo": "vocal", "ejemplo": "como 'luna' (parece Y pero es 'u')" },
     { "mayus": "Ф", "minus": "ф", "sonido": "f", "tipo": "consonante", "ejemplo": "como 'foca'" },
-    { "mayus": "Х", "minus": "х", "sonido": "j", "tipo": "consonante", "ejemplo": "como 'jamón' (parece X pero es 'j')" },
-    { "mayus": "Ц", "minus": "ц", "sonido": "ts", "tipo": "consonante", "ejemplo": "como 'tsé-tsé'" },
-    { "mayus": "Ч", "minus": "ч", "sonido": "ch", "tipo": "consonante", "ejemplo": "como 'chico'" },
+    { "mayus": "Х", "minus": "х", "sonido": "j", "tipo": "consonante", "ejemplo": "como 'jamon' (parece X pero es 'j')" },
+    { "mayus": "Ц", "minus": "ц", "sonido": "ts", "tipo": "consonante", "ejemplo": "como 'tse-tse'" },
+    { "mayus": "Ч", "minus": "ч", "sonido": "ch", "tipo": "consonante", "ejemplo": "como 'chico' (excepcion: en 'что' suena 'sh')" },
     { "mayus": "Ш", "minus": "ш", "sonido": "sh", "tipo": "consonante", "ejemplo": "como 'shhh'" },
-    { "mayus": "Щ", "minus": "щ", "sonido": "shch", "tipo": "consonante", "ejemplo": "una 'sh' más larga y suave" },
+    { "mayus": "Щ", "minus": "щ", "sonido": "shch", "tipo": "consonante", "ejemplo": "una 'sh' mas larga y suave" },
     { "mayus": "Ъ", "minus": "ъ", "sonido": "(mudo)", "tipo": "signo duro", "ejemplo": "separa y endurece, hace pausita" },
-    { "mayus": "Ы", "minus": "ы", "sonido": "y", "tipo": "vocal", "ejemplo": "gutural, 'i' con lengua atrás (parece 'bl' pero es 1 letra)" },
+    { "mayus": "Ы", "minus": "ы", "sonido": "y", "tipo": "vocal", "ejemplo": "gutural, 'i' con lengua atras (parece 'bl' pero es 1 letra)" },
     { "mayus": "Ь", "minus": "ь", "sonido": "(mudo)", "tipo": "signo blando", "ejemplo": "suaviza / 'moja' la consonante anterior" },
     { "mayus": "Э", "minus": "э", "sonido": "e", "tipo": "vocal", "ejemplo": "como 'elefante' (tiene rayita en el medio)" },
     { "mayus": "Ю", "minus": "ю", "sonido": "yu", "tipo": "vocal", "ejemplo": "como 'yuca'" },
@@ -47,14 +56,44 @@
     { "letra": "Б vs В", "parece": "ambas 'b'", "es": "Б = b / В = v" },
     { "letra": "З vs Э", "parece": "3 invertida", "es": "З = z (curva) / Э = e (con rayita)" }
   ],
-  "regla_del_acento": {
-    "regla_de_oro": "La vocal CON acento suena clara. Las vocales SIN acento se relajan y cambian.",
-    "cambios_principales": [
-      "О sin acento → suena 'a' (pero SE ESCRIBE О igual)",
-      "Е / Я sin acento → suenan como 'i' floja"
-    ],
-    "nota_importante": "El acento en ruso NO tiene regla fija y NO se marca en textos normales. Hay que aprenderlo con cada palabra.",
-    "nota_escritura": "El ruso NO se escribe como suena: la О sin acento suena 'a' pero se escribe О (como la 'h' muda del español)."
+  "reglas": {
+    "regla_del_acento": {
+      "regla_de_oro": "La vocal CON acento suena clara. Las vocales SIN acento se relajan y cambian.",
+      "cambios_principales": [
+        "О sin acento -> suena 'a' (pero SE ESCRIBE О igual)",
+        "Е / Я sin acento -> suenan como 'i' floja"
+      ],
+      "nota_acento": "El acento NO tiene regla fija y NO se marca en textos normales. Se aprende con cada palabra.",
+      "nota_escritura": "El ruso NO se escribe como suena: la О sin acento suena 'a' pero se escribe О (como la 'h' muda del espanol)."
+    },
+    "signo_blando_Ь": {
+      "que_hace": "Es mudo (no suena). Suaviza y 'moja' la consonante anterior, juntandola suave con la vocal.",
+      "ejemplo": "пью = 'pyu' (la ь junta la п con la ю suavemente, no suena 'pu-yu')"
+    },
+    "casos_gramaticales": {
+      "que_son": "En ruso las palabras CAMBIAN su terminacion segun su funcion en la frase (a diferencia del espanol).",
+      "ejemplos": [
+        "дом = casa  ->  до́ма = en casa",
+        "кот = gato  ->  ко́та = del gato / al gato"
+      ],
+      "nota": "Es lo mas dificil (Nivel 6). Por ahora solo NOTARLO, no estudiarlo aun."
+    },
+    "ser_estar_omitido": {
+      "regla": "En PRESENTE, el ruso NO dice el verbo ser/estar (es/esta/soy/son). Se da por entendido.",
+      "ejemplos": [
+        "Э́то моя́ соба́ка = 'esto (es) mi perro'",
+        "Ма́ма до́ма = 'mama (esta) en casa'",
+        "Я студе́нт = 'yo (soy) estudiante'"
+      ],
+      "nota": "Solo en presente. En pasado y futuro SI aparece el verbo."
+    },
+    "genero_mi": {
+      "regla": "Las palabras tienen genero (como el/la). 'Mi' se adapta al genero.",
+      "ejemplos": [
+        "мой дом = mi casa (masculino)",
+        "моя́ соба́ка = mi perro (femenino)"
+      ]
+    }
   },
   "vocabulario": [
     { "ruso": "дом", "sonido": "dom", "significado": "casa" },
@@ -97,7 +136,6 @@
     { "ruso": "хорошо", "sonido": "jarashó", "significado": "bien / bueno / OK" },
     { "ruso": "море", "sonido": "mórye", "significado": "mar" },
     { "ruso": "голос", "sonido": "gólas", "significado": "voz" },
-    { "ruso": "сыр", "sonido": "syr", "significado": "queso" },
     { "ruso": "чай", "sonido": "chay", "significado": "té" },
     { "ruso": "шар", "sonido": "shar", "significado": "globo / esfera" },
     { "ruso": "соль", "sonido": "sol'", "significado": "sal" },
@@ -108,17 +146,51 @@
     { "ruso": "мы", "sonido": "my", "significado": "nosotros" },
     { "ruso": "я", "sonido": "ya", "significado": "yo" },
     { "ruso": "еда", "sonido": "yedá", "significado": "comida" },
+    { "ruso": "мыло", "sonido": "mýla", "significado": "jabón" },
+    { "ruso": "лапа", "sonido": "lápa", "significado": "pata" },
+    { "ruso": "рама", "sonido": "ráma", "significado": "marco (de ventana)" },
+    { "ruso": "мыла", "sonido": "mýla", "significado": "lavaba" },
+    { "ruso": "мой", "sonido": "moy", "significado": "mi (masculino)" },
+    { "ruso": "моя", "sonido": "mayá", "significado": "mi (femenino)" },
+    { "ruso": "пью", "sonido": "pyu", "significado": "(yo) bebo" },
+    { "ruso": "холодная", "sonido": "jalódnaya", "significado": "fría (femenino)" },
+    { "ruso": "дома", "sonido": "dóma", "significado": "en casa" }
+  ],
+  "saludos_y_cortesia": [
     { "ruso": "привет", "sonido": "privyét", "significado": "hola (informal)" },
-    { "ruso": "спасибо", "sonido": "spasíba", "significado": "gracias" }
+    { "ruso": "здравствуйте", "sonido": "zdrástvuytye", "significado": "hola (formal)" },
+    { "ruso": "пока", "sonido": "paká", "significado": "chau (informal)" },
+    { "ruso": "до свидания", "sonido": "da svidániya", "significado": "adiós (formal)" },
+    { "ruso": "добрый день", "sonido": "dóbry dyen", "significado": "buenos días / buenas tardes" },
+    { "ruso": "спасибо", "sonido": "spasíba", "significado": "gracias" },
+    { "ruso": "пожалуйста", "sonido": "pazhálusta", "significado": "por favor / de nada" },
+    { "ruso": "извините", "sonido": "izviníte", "significado": "disculpe / perdón" },
+    { "ruso": "как дела?", "sonido": "kak dilá?", "significado": "¿cómo estás?" },
+    { "ruso": "меня зовут...", "sonido": "minyá zavút...", "significado": "me llamo..." },
+    { "ruso": "я не понимаю", "sonido": "ya nye panimáyu", "significado": "no entiendo" },
+    { "ruso": "и", "sonido": "i", "significado": "y" },
+    { "ruso": "очень", "sonido": "óchin", "significado": "muy" },
+    { "ruso": "как", "sonido": "kak", "significado": "cómo / como" },
+    { "ruso": "что", "sonido": "shto", "significado": "qué (la ч suena 'sh' aquí)" }
+  ],
+  "frases_encadenadas": [
+    { "ruso": "Ма́ма мы́ла ра́му", "sonido": "máma mýla rámu", "significado": "mamá lavaba el marco (frase clásica de cartilla rusa)" },
+    { "ruso": "У ма́мы мы́ло", "sonido": "u mámy mýla", "significado": "mamá tiene jabón" },
+    { "ruso": "У ко́та ла́па", "sonido": "u kóta lápa", "significado": "el gato tiene una pata" },
+    { "ruso": "Э́то мой дом", "sonido": "éta moy dom", "significado": "esta es mi casa" },
+    { "ruso": "Я пью́ сок", "sonido": "ya pyu sok", "significado": "yo bebo jugo" },
+    { "ruso": "Вода́ холо́дная", "sonido": "vadá jalódnaya", "significado": "el agua está fría" },
+    { "ruso": "Э́то моя́ соба́ка", "sonido": "éta mayá sabáka", "significado": "este es mi perro" },
+    { "ruso": "Ма́ма до́ма", "sonido": "máma dóma", "significado": "mamá está en casa" }
   ],
   "silabas_practicadas": {
     "Б": ["БА=ba", "БО=bo", "БУ=bu", "БЭ=be", "БИ=bi"],
     "В": ["ВА=va", "ВО=vo", "ВУ=vu", "ВЭ=ve", "ВИ=vi"],
     "Д": ["ДА=da", "ДО=do", "ДУ=du", "ДЭ=de", "ДИ=di"],
     "К": ["КА=ka", "КО=ko", "КУ=ku", "КЭ=ke", "КИ=ki"],
-    "М": ["МА=ma", "МО=mo", "МУ=mu", "МЭ=me", "МИ=mi"],
+    "М": ["МА=ma", "МО=mo", "МУ=mu", "МЫ=my", "МЭ=me", "МИ=mi"],
     "Н": ["НА=na", "НО=no", "НУ=nu", "НЭ=ne", "НИ=ni"],
-    "П": ["ПА=pa", "ПО=po", "ПУ=pu", "ПЭ=pe", "ПИ=pi"],
+    "П": ["ПА=pa", "ПО=po", "ПУ=pu", "ПЫ=py", "ПЭ=pe", "ПИ=pi"],
     "Р": ["РА=rra", "РО=rro", "РУ=rru", "РЭ=rre", "РИ=rri"],
     "С": ["СА=sa", "СО=so", "СУ=su", "СЭ=se", "СИ=si"],
     "Т": ["ТА=ta", "ТО=to", "ТУ=tu", "ТЭ=te", "ТИ=ti"]

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/ruso_data.dart';
 import '../services/background_tasks.dart';
 import '../services/github_sync_service.dart';
 import '../services/notification_service.dart';
@@ -7,8 +8,31 @@ import '../services/random_review.dart';
 import '../services/ruso_repository.dart';
 import '../services/settings_service.dart';
 
+String _formatNivelKey(String key) {
+  final parts = key.split('_');
+  if (parts.length >= 3 && parts[0] == 'nivel') {
+    final resto = parts.sublist(2).join(' ');
+    final restoCap = resto.isEmpty ? resto : resto[0].toUpperCase() + resto.substring(1);
+    return 'Nivel ${parts[1]}: $restoCap';
+  }
+  final spaced = key.replaceAll('_', ' ');
+  return spaced.isEmpty ? spaced : spaced[0].toUpperCase() + spaced.substring(1);
+}
+
+Widget _rutaIcon(String value) {
+  final v = value.toUpperCase();
+  if (v.contains('AQUI ESTAMOS')) {
+    return const Icon(Icons.play_circle_fill, color: Color(0xFFE0AF68));
+  }
+  if (v.contains('HECHO')) {
+    return const Icon(Icons.check_circle, color: Color(0xFF7DCFB6));
+  }
+  return const Icon(Icons.radio_button_unchecked, color: Colors.white38);
+}
+
 class AjustesScreen extends StatefulWidget {
-  const AjustesScreen({super.key});
+  const AjustesScreen({super.key, required this.data});
+  final RusoData data;
 
   @override
   State<AjustesScreen> createState() => _AjustesScreenState();
@@ -156,6 +180,24 @@ class _AjustesScreenState extends State<AjustesScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (widget.data.rutaAprendizaje.isNotEmpty) ...[
+            Text('Progreso del curso', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Card(
+              child: Column(
+                children: widget.data.rutaAprendizaje.entries
+                    .map(
+                      (e) => ListTile(
+                        leading: _rutaIcon(e.value),
+                        title: Text(_formatNivelKey(e.key)),
+                        subtitle: Text(e.value),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+            const Divider(height: 32),
+          ],
           Text('Actualizar vocabulario', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           TextField(

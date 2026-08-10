@@ -11,6 +11,19 @@ class QuizCard {
   QuizCard({required this.pregunta, required this.respuestaCorta, this.detalle});
 }
 
+QuizCard _vocabCard(VocabularioItem v, Random rnd, {String etiqueta = 'ruso'}) {
+  if (rnd.nextBool()) {
+    return QuizCard(
+      pregunta: "¿Cómo se dice '${v.significado}' en $etiqueta?",
+      respuestaCorta: '${v.ruso} (${v.sonido})',
+    );
+  }
+  return QuizCard(
+    pregunta: "¿Qué significa '${v.ruso}' (${v.sonido})?",
+    respuestaCorta: v.significado,
+  );
+}
+
 QuizCard generateQuizCard(RusoData data, {Random? random}) {
   final rnd = random ?? Random();
 
@@ -18,11 +31,14 @@ QuizCard generateQuizCard(RusoData data, {Random? random}) {
     if (data.alfabeto.isNotEmpty) 'alfabeto',
     if (data.letrasTramposas.isNotEmpty) 'letras_tramposas',
     if (data.vocabulario.isNotEmpty) 'vocabulario',
+    if (data.saludosYCortesia.isNotEmpty) 'saludos',
+    if (data.frasesEncadenadas.isNotEmpty) 'frases',
     if (data.silabasPracticadas.isNotEmpty) 'silabas',
     if (data.reglaAcento.cambiosPrincipales.isNotEmpty ||
         data.reglaAcento.notaImportante.isNotEmpty ||
         data.reglaAcento.notaEscritura.isNotEmpty)
       'regla_acento',
+    if (data.reglasExtra.isNotEmpty) 'reglas_extra',
   ];
 
   if (categorias.isEmpty) {
@@ -52,14 +68,16 @@ QuizCard generateQuizCard(RusoData data, {Random? random}) {
 
     case 'vocabulario':
       final v = data.vocabulario[rnd.nextInt(data.vocabulario.length)];
-      if (rnd.nextBool()) {
-        return QuizCard(
-          pregunta: "¿Cómo se dice '${v.significado}' en ruso?",
-          respuestaCorta: '${v.ruso} (${v.sonido})',
-        );
-      }
+      return _vocabCard(v, rnd);
+
+    case 'saludos':
+      final v = data.saludosYCortesia[rnd.nextInt(data.saludosYCortesia.length)];
+      return _vocabCard(v, rnd);
+
+    case 'frases':
+      final v = data.frasesEncadenadas[rnd.nextInt(data.frasesEncadenadas.length)];
       return QuizCard(
-        pregunta: "¿Qué significa '${v.ruso}' (${v.sonido})?",
+        pregunta: "¿Qué significa esta frase?\n'${v.ruso}' (${v.sonido})",
         respuestaCorta: v.significado,
       );
 
@@ -82,6 +100,18 @@ QuizCard generateQuizCard(RusoData data, {Random? random}) {
       return QuizCard(
         pregunta: 'Repasa esta regla del acento:',
         respuestaCorta: notas[rnd.nextInt(notas.length)],
+      );
+
+    case 'reglas_extra':
+      final regla = data.reglasExtra[rnd.nextInt(data.reglasExtra.length)];
+      final detalleParts = <String>[
+        ...regla.ejemplos,
+        if (regla.nota.isNotEmpty) regla.nota,
+      ];
+      return QuizCard(
+        pregunta: 'Repasa esta regla: ${regla.titulo}',
+        respuestaCorta: regla.descripcion,
+        detalle: detalleParts.isEmpty ? null : detalleParts.join('\n'),
       );
 
     default:

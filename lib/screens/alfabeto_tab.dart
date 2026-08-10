@@ -119,6 +119,38 @@ class AlfabetoTab extends StatelessWidget {
               ),
             ),
           ),
+          if (data.reglasExtra.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Text('Otras reglas', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            ...data.reglasExtra.map(
+              (regla) => Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(regla.titulo, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      if (regla.descripcion.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(regla.descripcion),
+                      ],
+                      ...regla.ejemplos.map(
+                        (e) => Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text('• $e'),
+                        ),
+                      ),
+                      if (regla.nota.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(regla.nota, style: const TextStyle(fontStyle: FontStyle.italic)),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

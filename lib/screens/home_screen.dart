@@ -25,7 +25,7 @@ class HomeScreen extends StatelessWidget {
           VocabularioTab(data: data),
           AlfabetoTab(data: data),
           TecladoScreen(data: data),
-          const AjustesScreen(),
+          AjustesScreen(data: data),
         ];
         return ValueListenableBuilder<int>(
           valueListenable: selectedTabNotifier,

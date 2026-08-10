@@ -20,7 +20,7 @@ class RussianKeyboard extends StatefulWidget {
 class _RussianKeyboardState extends State<RussianKeyboard> {
   bool _shift = false;
 
-  static const _row1 = ['й', 'ц', 'у', 'к', 'е', 'н', 'г', 'ш', 'щ', 'з', 'х', 'ъ'];
+  static const _row1 = ['ё', 'й', 'ц', 'у', 'к', 'е', 'н', 'г', 'ш', 'щ', 'з', 'х', 'ъ'];
   static const _row2 = ['ф', 'ы', 'в', 'а', 'п', 'р', 'о', 'л', 'д', 'ж', 'э'];
   static const _row3 = ['я', 'ч', 'с', 'м', 'и', 'т', 'ь', 'б', 'ю', '.'];
 
